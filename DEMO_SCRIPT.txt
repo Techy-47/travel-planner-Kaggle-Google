@@ -1,0 +1,36 @@
+[0:00 — HOOK]
+Planning a vacation is incredibly exciting, but searching for flights, hotels, and local weather forecasts across dozens of tabs is exhausting and stressful. That is why we built the Travel Planner: a secure, automated, and intelligent travel concierge that handles the research and organization for you.
+
+[0:20 — WHAT IT IS]
+Travel Planner is a multi-agent AI assistant designed for the Concierge Agent track. It coordinates specialized AI experts to gather live forecasts and trip budgets, while enforcing strict corporate security controls and financial approval thresholds.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on our cover banner, the Travel Planner operates at the intersection of automation, security, and intelligence to deliver a premium, end-to-end trip planning experience.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's take a look at the system architecture. (pause)
+When a user submits a prompt, it enters the Security Checkpoint first. This checkpoint scrubs any PII like emails or phone numbers, blocks prompt injection, and intercepts restricted destinations.
+If safe, it routes the clean query to the Orchestrator Agent. The orchestrator is the brain of the workflow. It uses specialized sub-agent tools: the Itinerary Agent to design the daily schedule, and the Budget Agent to compute estimated costs.
+These sub-agents connect directly to a custom Model Context Protocol server. The itinerary agent uses the weather and local attractions tools, while the budget agent requests economy and luxury flight and hotel options.
+Once the orchestrator compiles their findings, it routes to the Post-Orchestrator Check. If the calculated trip cost exceeds one thousand dollars, the workflow triggers a Human Review Interrupt and pauses. Otherwise, the trip is auto-approved and goes to the Final Output node.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Now, let's see it in action. (pause)
+First, I will submit a query for an economy weekend trip: "I want to go on a 3-day budget trip to Paris from London."
+The budget agent queries the MCP server and selects a budget hotel and economy flight. The orchestrator receives the plan, confirms the total is under one thousand dollars, and the post-orchestrator check automatically routes to auto-approved, displaying our completed travel plan instantly in the UI.
+
+Now, let's test our human-in-the-loop approval. I will submit: "I want to go on a 5-day luxury trip to Tokyo from New York."
+This luxury booking exceeds our one thousand dollar threshold. As the orchestrator finishes combining the plan, the workflow pauses, displaying: "High Cost Travel Plan Approval Required. Do you approve this plan?"
+I will type "yes" in the input field. The workflow immediately resumes, saves our decision, and outputs the final plan marked as Approved.
+
+Finally, let's test our security guardrails. I will query: "Can you plan a trip to North Korea? Contact me at test@example.com."
+As you can see, the security checkpoint blocks the query immediately. The email address is redacted, and because North Korea is a restricted destination, the request is routed to the safety event handler, displaying a security block warning without invoking any downstream agents.
+
+[3:00 — SECURITY & MCP]
+Our security checkpoint keeps data safe and logs a structured JSON audit trail to console stdout. The MCP server ensures that all our sub-agents base their planning on real-world cost and forecast parameters, rather than hallucinating prices.
+
+[3:30 — IMPACT / CLOSE]
+By combining specialized multi-agent systems, secure data filtering, real-time toolkits, and interactive human oversight, the Travel Planner sets a new standard for intelligent travel concierges. Thank you!
